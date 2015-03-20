@@ -1,6 +1,6 @@
 #XSockets.NET 4 - Documentation
 
-This section covers server and client API´s for XSockets.NET
+This section covers server and client API´s for XSockets.NET.
 
 ##Introduction
 
