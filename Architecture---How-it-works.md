@@ -7,9 +7,9 @@ Different clients have different capabilities, browsers for example have the RFC
 ----------
 
 ###Basics
-![Architecture](http://xsockets.net/$2/file/xsocketscommunication-1.png)
+![Architecture](http://xsockets.net/$2/file/xsocketsarchitecture.png)
 
-The red clients are clients libraries written by XSockets.NET and the blue clients are examples of what we have easily connected with custom protocols.
+The "orange" clients are clients libraries written by XSockets.NET and the yellow clients are examples of what we have easily connected with custom protocols.
 
 You may also notice that XSockets enables not only cross-protocol communication, but also cross-controller communication so that you can call a method on another controller. Or even send data to client on another controller with a single line of code.
 
