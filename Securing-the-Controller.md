@@ -135,6 +135,7 @@ The context contains information such as:
 - Querystring
 - IPrincipal
 - PersistentId
+- Environment (is IDictionary<string,object>)
 
 ####Getting Cookies
 You can get the `CookieCollection` by using
@@ -158,5 +159,8 @@ You can get/set the IPrincipal by using
 
     var principal = this.ProtocolInstance.ConnectionContext.User;
 
+####Getting Environment info
+When using the Owin-protocol this property will be set to the Environment of Owin, when you use custom protocols you can set this to be whatever you need/want.
 
+    var env = this.ProtocolInstance.ConnectionContext.Environment;
 ----------
