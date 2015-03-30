@@ -160,7 +160,8 @@ You can get/set the IPrincipal by using
     var principal = this.ProtocolInstance.ConnectionContext.User;
 
 ####Getting Environment info
-When using the Owin-protocol this property will be set to the Environment of Owin, when you use custom protocols you can set this to be whatever you need/want.
+When you use custom protocols you can set this to be whatever you need/want.
 
     var env = this.ProtocolInstance.ConnectionContext.Environment;
+
 ----------
