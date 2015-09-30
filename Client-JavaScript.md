@@ -197,7 +197,7 @@ where `fn` is called when a publish occurs and `cb` is the callback that confirm
 
 **Client**
 
-    conn.controller("chat").publish("chatmessage",{Text= "Hello people!"});
+    conn.controller("chat").publish("chatmessage",{Text: "Hello people!"});
 
 **Server**
 
