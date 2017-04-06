@@ -9,12 +9,12 @@ The C# Client API has support for:
  - Dart (see specific section)
  - Arduino (see specific section)
 
-###Client Setup
+### Client Setup
 To get the client just get the latest package from http://nuget.org/packages/xsockets.client
 
 The C# clients ALWAYS talk full-duplex/bi-directional communication, and just like the XSockets server this behavior has nothing to do with what OS or WebServer you are running.
 
-###How to establish a connection
+### How to establish a connection
 Just like in the JavaScript client you can multiplex over several `Controller` on one connection. To get a connections just create an instance of the XSocketClient.
 
     var conn = new XSocketClient("ws://localhost:4502", "http://localhost", "chat");
@@ -44,8 +44,8 @@ A simple sample where out `IXSocketClient` is `_client`, we also have a `fail`co
         }
     }
 
-###How to configure the connection
-####How to use multiple Controllers
+### How to configure the connection
+#### How to use multiple Controllers
 To multiplex over several controllers on one connection you just pass in the controllers to use.
 
 Below we connect to `Controllers` `one` and `two`
@@ -58,20 +58,20 @@ So if there is no controller `three` defined in the connection you can still do:
 
     conn.Controller("three").Invoke("somemethod");
 
-####How to specify query string parameters
+#### How to specify query string parameters
 You can add querystrings to the `NameValueCollection` named `QueryString` on the `IXSocketClient`
     
     var conn = new XSocketClient("ws://localhost:4502","http://xsockets.net", "chat");
     conn.QueryString.Add("color","blue");
     conn.Open();
     
-####How to specify HTTP headers
+#### How to specify HTTP headers
 
     var conn = new XSocketClient("ws://localhost:4502","http://xsockets.net", "chat");
     conn.Headers.Add("headername", "headervalue");
     conn.Open();
     
-####How to specify client credentials
+#### How to specify client credentials
 
 ##### Connection header
     
@@ -98,8 +98,8 @@ Then verify the token in a custom `AuthenticationPipeline` or in the `OnOpen` ev
 
     TODO
     
-###RPC
-####How to define methods on the client that the server can call
+### RPC
+#### How to define methods on the client that the server can call
 You define the methods per `Controller` since one connection can communicate over several `Controllers`
 
 **Client**
@@ -117,7 +117,7 @@ The server code for the examples with the `ChatModel` can look like
     
     this.InvokeToAll("I am Yogi the gummi bear","chatmessage");
 
-####Methods without parameters
+#### Methods without parameters
 If the method you're handling does not have parameters just use the non generic `On` method.
 
 **Server**
@@ -139,7 +139,7 @@ Note: You can of course use `InvokeTo<T>` or `Invoke` as well
     
     conn.Controller("chat").On("test", () => Console.WriteLine("Test Was Called"));
 
-####Methods with parameters, specifying parameter types
+#### Methods with parameters, specifying parameter types
 
 If we have a complex object being sent from the server, like the `ChatModel` we can of course just do like this
 
@@ -154,7 +154,7 @@ The server code for the examples with the `ChatModel` can look like
 
     this.InvokeToAll(new ChatModel{Name="Yogi", Text="I am a gummi bear"},"chatmessage");
 
-####Methods with parameters, specifying dynamic objects for the parameters
+#### Methods with parameters, specifying dynamic objects for the parameters
 As an alternative to specifying specific types to the On method, you can specify parameters as dynamic objects.
 
     conn.Controller("chat").On<dynamic>("chatmessage", data => Console.WriteLine(data.Text));
@@ -171,7 +171,7 @@ The server code for the examples with the `ChatModel` can look like
 
     this.InvokeToAll(new ChatModel{Name="Yogi", Text="I am a gummi bear"},"chatmessage");
     
-####Methods with parameter of type IMessage
+#### Methods with parameter of type IMessage
 If you for some reason want the actual IMessage sent from the server to the client you can specify IMessage as the type. You will then get the complete object that the client received!
 
     conn.Controller("chat").On<IMessage>("chatmessage", o => Console.WriteLine("{0}, {1} {2}, {3},",o.Controller, o.Topic, o.Data, o.MessageType);
@@ -190,14 +190,14 @@ The server code for the examples with the `ChatModel` can look like
 
     this.InvokeToAll(new ChatModel{Name="Yogi", Text="I am a gummi bear"},"chatmessage");
     
-####How to remove a handler
+#### How to remove a handler
 When you want to dispose of a handler you have to remove it from the `Controller` where it was used.
 
     var listener = conn.Controller("chat").On<string>("chatmessage", data => Console.WriteLine(data));   
                 
     conn.Controller("chat").DisposeListener(listener);
 
-####How to send to server methods from the client
+#### How to send to server methods from the client
 To call a method on the server, use the Invoke method on the `Controller`.
 
 If the server method has no return value, use the non-generic overload of the Invoke method.
@@ -219,7 +219,7 @@ If the server method has no return value, use the non-generic overload of the In
 
     conn.Controller("chat").Invoke("setusername", new {userName = "Steve"});
 
-####How to call a server side method and wait for the result
+#### How to call a server side method and wait for the result
 If the server method has a return value, specify the return type as the generic type of the Invoke method.
 
 **Server - for a method that has a return value**
@@ -276,19 +276,19 @@ Of course you can set the default 30000 ms to be longer or shorter if needed. Ju
     //Timeout will now be 5 seconds
     var stocks = conn.Controller("stockticker").Invoke<IEnumerable<Stock>>("GetStocks",5000);
     
-###PUB/SUB
-####How to define subscription methods on the client that the server can publish to
+### PUB/SUB
+#### How to define subscription methods on the client that the server can publish to
 
     conn.Controller("stockticker").Subscribe<Stock>("newStock", stock => Console.WriteLine("Symbol: {0} price: {1}\n", stock.Symbol, stock.Price));
         
-####How to subscribe one time
+#### How to subscribe one time
 If you only want to get a message once and then unsubscribe automatically you can use `one`
 
     conn.Controller("stockticker").One<Stock>("newStock", stock => Console.WriteLine("Symbol: {0} price: {1}\n", stock.Symbol, stock.Price));
     
 This will make sure that the client unsubscribe to the topic after getting the first message.
 
-####How to subscribe n times
+#### How to subscribe n times
 If you want to get a message 1 to n times and then unsubscribe automatically you can use `many`
 
     conn.Controller("stockticker").Many<Stock>("change", 3, data => Console.WriteLine(data));
@@ -306,12 +306,12 @@ This works similar for all subscribe methods.
     
 where `callback` is called when a publish occurs and `confirmCallback` is the callback that confirms the subscription. 
 
-####How to remove a subscription
+#### How to remove a subscription
 When you no longer want to subscribe to a `topic` you just use the `unsubscribe` method to tell the server to remove the subscription.
 
     conn.Controller("chat").Unsubscribe("chatmessage");
 
-####How to publish to server methods from the client
+#### How to publish to server methods from the client
 
 **Client**
 
@@ -328,7 +328,7 @@ When you no longer want to subscribe to a `topic` you just use the `unsubscribe`
         this.PublishToAll(chatModel, "chatmessage");
     }
 
-###How to handle connection lifetime events
+### How to handle connection lifetime events
 The events on connection level provide information about the socket being opened/closed. The controllers has their own lifetime events.
 
 #### OnConnected
@@ -341,7 +341,7 @@ The events on connection level provide information about the socket being opened
     conn.OnDisconnected += (sender, eventArgs) => Console.WriteLine("Disconnected");
     conn.Open();
     
-###How to handle controller lifetime events
+### How to handle controller lifetime events
 The controller has nothing to do with the actual socket. These events tell you about the controllers you are using over your connection.
 
 #### OnOpen
@@ -376,10 +376,10 @@ To close as controller (not the actual connection/socket) you just call the `Clo
         Console.WriteLine("Closed {0}", disconnectArgs.ClientInfo.Controller);
     };
 
-###Binary data
+### Binary data
 XSockets has supported binary messages for a long time, but in 4.0 we have made it even easier than before.
 
-####How to handle binary data
+#### How to handle binary data
 Lets say that we have a file `c:\temp\xfile.txt` with the text `This file was sent with XSockets.NET` and we want to send that file to the server.
 
 **Client**
@@ -400,7 +400,7 @@ Client - C#
     }
 
 
-####How to pass meta-data together with binary data
+#### How to pass meta-data together with binary data
 If we want to attach metadata about the binary data that is easy to do. Just pass along the object representing the metadata and XSockets will let you extract that data on the server.
 
 **Client**
@@ -429,7 +429,7 @@ Client - C#
 
 Just use `Extract<T>` to get back to metadata attached to the binary data.
 
-###How to handle errors
+### How to handle errors
 
 To handle errors that the client raises, you can add a handler for the Error event on the connection object.
 
