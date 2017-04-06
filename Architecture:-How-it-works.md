@@ -1,4 +1,4 @@
-##Architecture - How it works
+## Architecture: How it works
 
 The architecture for XSockets.NET is simple yet powerful. Each client connects to a protocol, the protocol will then allow communication over n controllers. So you can multiplex over several controller on one connection. This architecture enables communication cross-protocol as well as cross-controller.
 
@@ -6,7 +6,7 @@ Different clients have different capabilities, browsers for example have the RFC
 
 ----------
 
-###Basics
+### Basics
 ![Architecture](http://xsockets.net/$2/file/xsocketsarchitecture.png)
 
 The "orange" clients are clients libraries written by XSockets.NET and the yellow clients are examples of what we have easily connected with custom protocols.
